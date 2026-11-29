@@ -22,174 +22,134 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Zen+Old+Mincho:wght@500&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
 <script src="https://redirect-tracker-eta.vercel.app/api/site-tracker-js" defer></script>
 <style>
-:root{--ink:#1b232e;--ink2:#5a6472;--bg:#f5f2ec;--card:#ffffff;--line:#e2ddd2;--navy:#161d26;--cream:#f5f2ec;
---en:'Manrope',sans-serif;--mincho:'Zen Old Mincho',serif;--jp:'Zen Kaku Gothic New',sans-serif}
+:root{--ink:#161d26;--line:rgba(22,29,38,.18);--en:'Manrope',sans-serif;--jp:'Zen Kaku Gothic New',sans-serif}
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:44px}
 html,body{overflow-x:hidden;max-width:100vw}
-body{font-family:var(--jp);color:var(--ink);background:var(--bg);line-height:1.85;letter-spacing:.01em;-webkit-font-smoothing:antialiased}
+body{font-family:var(--jp);color:var(--ink);background:#fff;line-height:1.85;letter-spacing:0;word-break:auto-phrase;line-break:strict;-webkit-font-smoothing:antialiased}
 img{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
 .wrap{max-width:1120px;margin:0 auto;padding:0 22px}
-/* header */
-header{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:3px 18px;line-height:1;transition:background .3s,box-shadow .3s;color:#fff}
-header.solid{background:rgba(22,29,38,.96);box-shadow:0 2px 16px #0003}
-.brand{font-family:var(--en);font-weight:600;font-size:15px;letter-spacing:.3em;margin-right:-.3em;line-height:1.05}
-.brand small{display:block;font-family:var(--jp);font-weight:400;font-size:8px;letter-spacing:.24em;opacity:.85;margin-top:1px;line-height:1.1}
-nav.gnav{display:flex;gap:26px;align-items:center;font-family:var(--en);font-size:12px;letter-spacing:.18em;line-height:1}
+h1,h2,h3,p{word-break:auto-phrase;line-break:strict}
+header{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:3px 18px;line-height:1;color:#fff}
+header.solid{background:var(--ink)}
+.brand{font-family:var(--en);font-weight:600;font-size:15px;letter-spacing:0;line-height:1.05;white-space:nowrap}
+.brand small{display:block;font-family:var(--jp);font-weight:400;font-size:8px;letter-spacing:0;opacity:.85;margin-top:1px;line-height:1.1}
+nav.gnav{display:flex;gap:22px;align-items:center;font-family:var(--jp);font-size:13px;letter-spacing:0;line-height:1}
 nav.gnav a{opacity:.85}nav.gnav a:hover{opacity:1}
-.nav-book{background:#fff;color:var(--navy);padding:6px 16px;border-radius:999px;font-weight:600;opacity:1!important;line-height:1}
+.nav-book{background:#fff;color:var(--ink);padding:6px 16px;border-radius:0;font-weight:700;opacity:1!important;line-height:1}
 @media(max-width:760px){nav.gnav a:not(.nav-book){display:none}}
-/* hero */
 .hero{position:relative;height:92svh;min-height:540px;display:flex;align-items:flex-end;overflow:hidden;color:#fff}
 .hslides{position:absolute;inset:0}.hs{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s ease}.hs.on{opacity:1}
-.hero .ov{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(12,16,22,.42),rgba(12,16,22,.06) 45%,rgba(12,16,22,.68))}
-.hero-copy{position:relative;z-index:2;padding:0 22px 84px;max-width:760px;margin:0 auto;width:100%;text-align:center}
-.hero-en{font-family:var(--en);font-weight:300;font-size:12px;letter-spacing:.5em;margin-right:-.5em;opacity:.9}
-.hero h1{font-family:var(--mincho);font-weight:500;font-size:clamp(26px,5.4vw,44px);line-height:1.55;margin:18px 0 16px;text-shadow:0 2px 22px #0006}
-.hero-sub{font-size:clamp(12px,2.6vw,14.5px);line-height:2.1;opacity:.94;text-shadow:0 1px 12px #0007}
-.scrollcue{position:absolute;left:50%;transform:translateX(-50%);bottom:18px;z-index:2;display:flex;flex-direction:column;align-items:center;gap:8px}
-.scrollcue span{font-family:var(--en);font-size:9px;letter-spacing:.3em;margin-right:-.3em;opacity:.85}
-.scrollcue i{width:1px;height:42px;background:#ffffff3d;position:relative;overflow:hidden;display:block}
-.scrollcue i:after{content:"";position:absolute;left:0;top:0;width:100%;height:100%;background:#fff;animation:cue 2.2s cubic-bezier(.45,0,.25,1) infinite}
-@keyframes cue{0%{transform:translateY(-101%)}50%{transform:translateY(0)}100%{transform:translateY(101%)}}
-@media(prefers-reduced-motion:reduce){.scrollcue i:after{animation:none}}
-/* sections */
-.sect{padding:56px 0}@media(min-width:761px){.sect{padding:84px 0}}
-.shead{text-align:center;margin-bottom:30px}@media(min-width:761px){.shead{margin-bottom:42px}}
-.shead .en{font-family:var(--en);font-weight:500;font-size:clamp(30px,5vw,42px);letter-spacing:.14em;margin-right:-.14em}
-.shead .jp{font-size:13px;color:var(--ink2);margin-top:8px;letter-spacing:.12em}
-/* villas */
-.cards{display:grid;gap:36px}@media(min-width:761px){.cards{gap:56px}}
-.card{background:var(--card);border-radius:20px;overflow:hidden;box-shadow:0 10px 34px rgba(23,29,38,.08)}
-.cgal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;gap:3px;background:#fff}
-.cgal::-webkit-scrollbar{display:none}
-.cgal>div{flex:0 0 94%;scroll-snap-align:start;aspect-ratio:4/3;position:relative}
-@media(min-width:761px){.cgal>div{flex-basis:60%;aspect-ratio:16/10}}
-.cgal img{width:100%;height:100%;object-fit:cover}
-.pin{position:absolute;left:14px;top:14px;background:rgba(22,29,38,.82);color:#fff;font-family:var(--en);font-size:10px;letter-spacing:.22em;padding:6px 13px;border-radius:999px}
-.new{position:absolute;right:14px;top:14px;background:#161d26;color:#fff;font-family:var(--en);font-size:10px;letter-spacing:.2em;padding:6px 13px;border-radius:999px}
-.cbody{padding:16px 16px 18px}
-.card h3{font-family:var(--jp);font-weight:700;font-size:18.5px;line-height:1.45;margin:2px 0 2px}
-.carea{font-size:11.5px;color:var(--ink2)}
-.ctag{display:flex;flex-wrap:wrap;gap:6px;margin:11px 0 0}
-.ctag span{font-size:10.5px;border:1px solid var(--line);border-radius:999px;padding:3px 10px;background:#faf8f4;color:var(--ink2)}
-.t-sauna{background:#fdf0e7!important;border-color:#f0d5bd!important;color:#a85a24!important}
-.t-onsen{background:#fdecec!important;border-color:#f2d0d0!important;color:#bb4a46!important}
-.t-jacuzzi{background:#e8f4f8!important;border-color:#cbe4ee!important;color:#2e7f9c!important}
-.t-sea{background:#e9f2fb!important;border-color:#cadff2!important;color:#2b66a8!important}
-.t-view{background:#e8f5ef!important;border-color:#cbe7da!important;color:#25795c!important}
-.t-pet{background:#eef6e8!important;border-color:#d6e9c9!important;color:#4d8434!important}
-.t-bbq{background:#fff1e0!important;border-color:#f3dcba!important;color:#b06718!important}
-.t-fire{background:#fdeee6!important;border-color:#f2d3c2!important;color:#bb4f2a!important}
-.t-screen{background:#efeef8!important;border-color:#d9d6ef!important;color:#5a53a5!important}
-.clead{font-size:12px;line-height:1.95;margin:10px 0 2px;color:#39424e}
-.meta2{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
-.arrow{flex:none;font-family:var(--jp);font-size:11.5px;letter-spacing:.04em;display:inline-flex;align-items:center;gap:7px;font-weight:700;border-radius:999px;padding:9px 17px;background:var(--navy);color:#fff;transition:.18s}
-.arrow:active{transform:scale(.96)}
-.cprice{line-height:1.35}
-.cprice b{font-size:22px;font-weight:700;font-variant-numeric:lining-nums;letter-spacing:-.01em}
-.cprice .u{font-size:11.5px;color:var(--ink2)}
-.cprice.sold b{color:var(--ink2)}
-.ccap{display:block;font-size:11px;color:var(--ink2);margin-top:2px}
-/* compare */
-.cmpwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:14px}
+.hero .ov{position:absolute;inset:0;background:rgba(22,29,38,.46)}
+.hero-copy{position:relative;z-index:2;padding:0 16px 108px;max-width:1360px;margin:0 auto;width:100%;text-align:center}
+.hero h1{font-family:var(--jp);font-weight:700;font-size:clamp(26px,3.15vw,48px);line-height:1.35;letter-spacing:0}
+.hero-sub{font-size:clamp(16px,1.6vw,20px);font-weight:500;line-height:1.6;margin-top:14px;letter-spacing:0}
+.hero-note{font-size:13px;line-height:1.6;margin-top:8px;letter-spacing:0;opacity:.88}
+.sect{padding:56px 0}@media(min-width:761px){.sect{padding:72px 0}}
+.shead{font-family:var(--jp);font-weight:700;font-size:clamp(20px,2.2vw,28px);letter-spacing:0;line-height:1.45;text-align:center;margin:0 auto 28px;max-width:20em}
+.cards{display:flex;flex-direction:column}
+.stay{background:transparent}
+.stay.full{opacity:.62}
+.sphoto{display:block;background:rgba(22,29,38,.06)}
+.sphoto img{width:100%;object-fit:cover;object-position:center}
+.stay:nth-child(odd) .sphoto img{aspect-ratio:4/3}
+.stay:nth-child(even) .sphoto img{aspect-ratio:3/2}
+@media(min-width:761px){
+ .stay:nth-child(odd) .sphoto img{aspect-ratio:16/9}
+ .stay:nth-child(even) .sphoto img{aspect-ratio:21/9}
+}
+.sbody{max-width:1120px;margin:0 auto;padding:14px 22px 36px}
+.srow{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.srow h3{flex:1;min-width:0;font-family:var(--jp);font-weight:700;font-size:22px;line-height:1.35;letter-spacing:0}
+.cprice{flex:none;text-align:right;line-height:1.35;white-space:nowrap}
+.cprice b,.cprice .u{font-size:22px;font-weight:700;letter-spacing:0;color:var(--ink)}
+.cprice.sold b{color:rgba(22,29,38,.45)}
+@media(max-width:760px){
+ .srow h3,.cprice b,.cprice .u{font-size:18px}
+}
+.carea{font-size:13px;margin-top:4px;color:rgba(22,29,38,.72)}
+.fresh{font-size:12px;font-weight:500;margin-top:6px}
+.ctag{font-size:13px;font-weight:400;margin-top:8px;line-height:1.6;color:var(--ink)}
+.clead{font-size:14px;line-height:1.85;margin-top:10px;letter-spacing:0;color:var(--ink)}
+.more{display:inline-block;margin-top:14px;font-size:14px;font-weight:700;border-bottom:1px solid currentColor;padding-bottom:1px;letter-spacing:0}
+.cmpwrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
 .cmpwrap::-webkit-scrollbar{height:0}
-table.cmp{border-collapse:separate;border-spacing:0;min-width:860px;width:100%;background:var(--card);border-radius:14px}
+table.cmp{border-collapse:separate;border-spacing:0;min-width:860px;width:100%;background:#fff}
 .cmp th,.cmp td{padding:13px 14px;border-bottom:1px solid var(--line);font-size:13px;text-align:center;vertical-align:middle}
-.cmp thead th{background:var(--card);font-family:var(--jp);font-weight:600;font-size:13.5px;line-height:1.5;padding:16px 10px;vertical-align:top}
-.cmp .attr{position:-webkit-sticky;position:sticky;left:0;background:#efe9df;font-weight:600;font-size:12px;white-space:nowrap;text-align:left;z-index:3;min-width:88px;box-shadow:2px 0 6px -3px rgba(23,29,38,.18)}
-.cmp thead .attr{background:var(--card)}
-.cmp .ok{color:#2c7a4b;font-weight:700}
-.cmp .no{color:#c9c2b6}
+.cmp thead th{background:#fff;font-family:var(--jp);font-weight:600;font-size:13.5px;line-height:1.5;padding:16px 10px;vertical-align:top}
+.cmp .attr{position:-webkit-sticky;position:sticky;left:0;background:#fff;font-weight:600;font-size:12px;white-space:nowrap;text-align:left;z-index:3;min-width:88px;border-right:1px solid var(--line)}
+.cmp thead .attr{background:#fff}
+.cmp .ok{font-weight:700}
+.cmp .no{color:rgba(22,29,38,.28)}
 .sname{min-width:150px}
-.sname .sthumb{display:block;width:100%;max-width:150px;height:0;padding-top:66.67%;border-radius:11px;overflow:hidden;background-color:#d8d7c4;background-size:cover;background-position:center;margin:0 auto 10px}
+.sname .sthumb{display:block;width:100%;max-width:150px;height:0;padding-top:66.67%;border-radius:0;overflow:hidden;background-color:rgba(22,29,38,.06);background-size:cover;background-position:center;margin:0 auto 10px}
 .sname b{display:block;font-family:var(--jp);font-weight:600;font-size:14px;line-height:1.35}
-.sname small{display:block;font-family:var(--jp);font-size:10px;letter-spacing:.06em;color:var(--ink2);font-weight:500;margin-top:3px}
-.dlink{font-family:var(--jp);font-size:11.5px;font-weight:700;letter-spacing:.04em;color:var(--ink);border-bottom:1.5px solid var(--ink);padding-bottom:3px}
-.cmp .bkc a{display:inline-block;background:var(--navy);color:#fff;font-size:12px;font-weight:600;padding:9px 16px;border-radius:999px;white-space:nowrap}
-.cmp-note{font-size:11.5px;color:var(--ink2);margin-top:12px;text-align:center}
-/* map */
-#leafmap{height:420px;border-radius:18px;box-shadow:0 10px 30px rgba(23,29,38,.1);z-index:1}
+.sname small{display:block;font-family:var(--jp);font-size:12px;letter-spacing:0;color:rgba(22,29,38,.72);font-weight:500;margin-top:3px}
+.dlink{font-family:var(--jp);font-size:13px;font-weight:700;letter-spacing:0;color:var(--ink);border-bottom:1px solid var(--ink);padding-bottom:2px}
+.cmp-note{font-size:12px;color:rgba(22,29,38,.72);margin-top:12px;text-align:center}
+#leafmap{height:420px;border-radius:0;z-index:1}
 .mlabelwrap{background:none;border:none}
-.mlabel{display:inline-block;background:#161d26;color:#fff;font-family:var(--jp);font-size:11px;font-weight:700;padding:5px 10px;border-radius:999px;white-space:nowrap;box-shadow:0 3px 10px #0004;transform:translateX(-50%)}
+.mlabel{display:inline-block;background:var(--ink);color:#fff;font-family:var(--jp);font-size:12px;font-weight:700;padding:5px 10px;border-radius:0;white-space:nowrap;transform:translateX(-50%)}
 .maplegend{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:16px}
-.maplegend button{font-family:var(--jp);font-size:12px;font-weight:500;border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;cursor:pointer;color:var(--ink2)}
-.maplegend button:hover{border-color:var(--ink);color:var(--ink)}
-/* day */
+.maplegend button{font-family:var(--jp);font-size:13px;font-weight:500;border:1px solid var(--line);background:#fff;border-radius:0;padding:7px 14px;cursor:pointer;color:var(--ink)}
 .daystrip{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 22px 10px;scrollbar-width:none}
 .daystrip::-webkit-scrollbar{display:none}
 .daycard{flex:0 0 78%;max-width:400px;scroll-snap-align:center}
-.daycard .di{aspect-ratio:1/1;border-radius:16px;overflow:hidden;box-shadow:0 18px 40px -26px rgba(23,29,38,.5)}
+.daycard .di{aspect-ratio:1/1;border-radius:0;overflow:hidden}
 .daycard .di img{width:100%;height:100%;object-fit:cover}
-.daycard .dt{display:flex;align-items:center;gap:12px;font-family:var(--en);font-size:13.5px;font-weight:700;letter-spacing:.08em;color:var(--ink);margin-top:15px}
-.daycard .dt:after{content:"";flex:1;height:1px;background:var(--line)}
-.daycard h3{font-size:15.5px;font-weight:700;margin:6px 0 4px}
-.daycard p{font-size:12.5px;color:var(--ink2);line-height:2}
-.daynext{font-family:var(--en);font-size:10px;letter-spacing:.14em;color:var(--ink2);margin-left:10px}
+.daycard h3{font-size:16px;font-weight:700;margin:12px 0 4px;letter-spacing:0}
+.daycard p{font-size:13px;color:rgba(22,29,38,.72);line-height:1.85}
+.daynext{font-size:12px;font-weight:500;letter-spacing:0;color:rgba(22,29,38,.62);margin-left:8px}
 @media(min-width:900px){.daystrip{padding:0 calc(50vw - 440px) 10px}}
-/* how */
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;max-width:900px;margin:0 auto}
-@media(max-width:900px){.steps{grid-template-columns:repeat(2,1fr)}}@media(max-width:560px){.steps{grid-template-columns:1fr}}
-.step{background:var(--card);border-radius:16px;padding:20px 18px;box-shadow:0 8px 26px rgba(23,29,38,.07);text-align:center}
-.step .n{font-family:var(--en);font-weight:800;font-size:13px;letter-spacing:.2em;color:var(--ink2)}
-.step h3{font-size:14px;font-weight:700;margin:8px 0 6px;word-break:keep-all}
-.step p{font-size:11.5px;color:var(--ink2);line-height:1.9;text-align:left}
 .cmpchips{display:flex;gap:8px;overflow-x:auto;padding:0 2px 14px;scrollbar-width:none}
 .cmpchips::-webkit-scrollbar{display:none}
-.cmpchips button{flex:none;font-family:var(--jp);font-size:12.5px;font-weight:600;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink2);cursor:pointer}
-.cmpchips button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
-/* about(living) */
-.living-pic{max-width:820px;margin:40px auto 0;border-radius:18px;overflow:hidden;box-shadow:0 20px 50px -20px #0008}
-.about{background:var(--navy);color:#f2eee6}
-.about .shead .jp{color:#b7bcc6}
-.about-copy{max-width:640px;margin:0 auto;text-align:center;font-size:12.5px;line-height:2.1}
-/* footer */
-footer{padding:44px 22px 110px;text-align:center;color:var(--ink2);font-size:11.5px}
-footer .brand2{font-family:var(--en);letter-spacing:.3em;margin-right:-.3em;color:var(--ink);font-size:14px;font-weight:600;margin-bottom:10px}
-/* bookbar + calendar (mysa UI / AMAO配色) */
-#bookbar{position:fixed;left:0;right:0;bottom:0;z-index:70;background:rgba(245,242,236,.97);backdrop-filter:blur(8px);border-top:1px solid var(--line);display:flex;align-items:center;justify-content:center;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom))}
-#bookbar .bf{flex:1;min-width:0;padding:6px 12px;border-radius:12px;background:rgba(22,29,38,.05);text-align:left;border:none;cursor:pointer;font-family:var(--jp)}
+.cmpchips button{flex:none;font-family:var(--jp);font-size:13px;font-weight:500;padding:8px 14px;border-radius:0;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+.cmpchips button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.living-pic{max-width:820px;margin:28px auto 0;border-radius:0;overflow:hidden}
+.living-pic img{width:100%}
+.about{background:var(--ink);color:#fff}
+.about-copy{max-width:640px;margin:0 auto;text-align:center;font-size:14px;line-height:1.9}
+footer{padding:44px 22px 110px;text-align:center;color:rgba(22,29,38,.72);font-size:12px}
+footer .brand2{font-family:var(--en);letter-spacing:0;color:var(--ink);font-size:14px;font-weight:600;margin-bottom:10px}
+#bookbar{position:fixed;left:0;right:0;bottom:0;z-index:70;background:#fff;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:center;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));border-radius:0}
+#bookbar .bf{flex:1;min-width:0;padding:6px 12px;border-radius:0;background:#fff;text-align:left;border:1px solid var(--line);cursor:pointer;font-family:var(--jp)}
 @media(min-width:720px){#bookbar .bf{flex:0 0 200px}}
-#bookbar .bf span{display:block;font-family:var(--en);font-size:9px;letter-spacing:.14em;color:var(--ink2);text-transform:uppercase;font-weight:600}
+#bookbar .bf span{display:block;font-family:var(--jp);font-size:11px;letter-spacing:0;color:rgba(22,29,38,.62);font-weight:600}
 #bookbar .bf b{font-weight:500;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;color:var(--ink)}
-#bookbar .go{flex:none;background:var(--navy);color:#fff;font-family:var(--jp);font-weight:700;font-size:14px;padding:13px 20px;border-radius:12px;border:none;cursor:pointer}
-#cal{position:fixed;inset:0;z-index:100;background:rgba(15,17,22,.55);backdrop-filter:blur(3px);display:none;align-items:flex-end;justify-content:center}
+#bookbar .go{flex:none;background:var(--ink);color:#fff;font-family:var(--jp);font-weight:700;font-size:14px;padding:13px 20px;border-radius:0;border:none;cursor:pointer}
+#cal{position:fixed;inset:0;z-index:100;background:rgba(22,29,38,.55);display:none;align-items:flex-end;justify-content:center}
 #cal.open{display:flex}
-.calcard{background:var(--bg);width:100%;max-width:460px;border-radius:22px 22px 0 0;padding:22px 20px calc(22px + env(safe-area-inset-bottom));max-height:88vh;overflow-y:auto}
-@media(min-width:640px){#cal{align-items:center}.calcard{border-radius:20px}}
+.calcard{background:#fff;width:100%;max-width:460px;border-radius:0;padding:22px 20px calc(22px + env(safe-area-inset-bottom));max-height:88vh;overflow-y:auto}
+@media(min-width:640px){#cal{align-items:center}}
 .calhd{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}
 .calhd .t{font-family:var(--jp);font-size:18px;font-weight:500}
-.calhd .x{font-size:22px;color:var(--ink2);width:34px;height:34px;display:flex;align-items:center;justify-content:center;background:none;border:none;cursor:pointer}
-.calsub{font-family:var(--en);font-size:11px;letter-spacing:.1em;color:var(--ink2);text-transform:uppercase;font-weight:600;margin-bottom:16px}
+.calhd .x{font-size:22px;color:rgba(22,29,38,.62);width:34px;height:34px;display:flex;align-items:center;justify-content:center;background:none;border:none;cursor:pointer}
+.calsub{font-family:var(--jp);font-size:13px;letter-spacing:0;color:rgba(22,29,38,.62);font-weight:500;margin-bottom:16px}
 .calnav{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
 .calnav .m{font-family:var(--jp);font-size:16px;font-weight:500}
-.calnav button{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);font-size:16px;color:var(--ink);background:none;cursor:pointer}
+.calnav button{width:36px;height:36px;border-radius:0;border:1px solid var(--line);font-size:16px;color:var(--ink);background:none;cursor:pointer}
 .caldow{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;margin-bottom:4px}
-.caldow span{text-align:center;font-family:var(--en);font-size:10px;color:var(--ink2);font-weight:600;padding:4px 0}
+.caldow span{text-align:center;font-family:var(--jp);font-size:12px;color:rgba(22,29,38,.62);font-weight:600;padding:4px 0}
 .calgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}
-.calgrid button{aspect-ratio:1;border-radius:9px;font-family:var(--en);font-size:14px;color:var(--ink);position:relative;background:none;border:none;cursor:pointer}
+.calgrid button{aspect-ratio:1;border-radius:0;font-family:var(--jp);font-size:14px;color:var(--ink);position:relative;background:none;border:none;cursor:pointer}
 .calgrid button.off{color:transparent;pointer-events:none}
-.calgrid button.past{color:var(--ink2);opacity:.35;pointer-events:none}
+.calgrid button.past{color:rgba(22,29,38,.35);pointer-events:none}
 .calgrid button.inrange{background:rgba(22,29,38,.12)}
-.calgrid button.edge{background:var(--navy);color:#fff;font-weight:700}
-.calgrid button.edge.s{border-radius:9px 0 0 9px}
-.calgrid button.edge.e{border-radius:0 9px 9px 9px}
+.calgrid button.edge{background:var(--ink);color:#fff;font-weight:700}
 .calfoot{margin-top:18px;display:flex;align-items:center;gap:12px}
-.calfoot .sel{flex:1;font-family:var(--jp);font-size:13px;color:var(--ink2)}
+.calfoot .sel{flex:1;font-family:var(--jp);font-size:13px;color:rgba(22,29,38,.72)}
 .calfoot .sel b{color:var(--ink);font-weight:500}
-.calfoot .find{background:var(--navy);color:#fff;font-family:var(--jp);font-weight:700;font-size:14px;padding:13px 24px;border-radius:12px;border:none;cursor:pointer}
+.calfoot .find{background:var(--ink);color:#fff;font-family:var(--jp);font-weight:700;font-size:14px;padding:13px 24px;border-radius:0;border:none;cursor:pointer}
 .calfoot .find[disabled]{opacity:.4}
-/* カード空室バッジ (mysa UI) */
-.avl{font-family:var(--jp);font-size:12.5px;font-weight:700;letter-spacing:.04em;margin-top:12px;padding:8px 11px;border-radius:8px;display:none;text-align:center}
-.avl.ok{display:block;background:rgba(31,157,87,.15);color:#1f7a44;text-decoration:none;cursor:pointer}
-.avl.no{display:block;background:rgba(204,59,59,.12);color:#cc3b3b}
-.avl.unknown{display:block;background:rgba(22,29,38,.06);color:var(--ink2)}
-.cprice.sold b{color:var(--ink2)}
-.card.full{opacity:.62}
+.avl{font-family:var(--jp);font-size:13px;font-weight:700;letter-spacing:0;margin-top:12px;padding:8px 0;border-radius:0;display:none;text-align:left}
+.avl.ok{display:block;background:transparent;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.avl.no{display:block;background:transparent;color:rgba(22,29,38,.45)}
+.avl.unknown{display:block;background:transparent;color:rgba(22,29,38,.62)}
+.leaflet-popup-content-wrapper,.leaflet-popup-tip,.leaflet-bar,.leaflet-bar a{border-radius:0;box-shadow:none}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"AMAO VILLA","url":"https://amao-villa-psi.vercel.app/","description":"伊豆・熱海エリアの一棟貸しヴィラブランド。サウナ・温泉・愛犬同伴対応の6邸を展開。"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","itemListElement":[
@@ -203,7 +163,7 @@ footer .brand2{font-family:var(--en);letter-spacing:.3em;margin-right:-.3em;colo
 <body>
 <header id="hd">
  <div class="brand">AMAO VILLA<small>伊豆・熱海の一棟貸しヴィラ</small></div>
- <nav class="gnav"><a href="#villas">VILLAS</a><a href="#compare">COMPARE</a><a href="#living">ABOUT</a><a class="nav-book" href="#villas">BOOK</a></nav>
+ <nav class="gnav"><a href="#villas">宿</a><a href="#compare">比較</a><a href="#living">紹介</a><a class="nav-book" href="#villas">予約</a></nav>
 </header>
 
 <section class="hero">
@@ -215,24 +175,22 @@ footer .brand2{font-family:var(--en);letter-spacing:.3em;margin-right:-.3em;colo
  </div>
  <div class="ov"></div>
  <div class="hero-copy">
-  <p class="hero-en">IZU / ATAMI PRIVATE VILLAS</p>
-  <h1>海と森と、愛犬と。</h1>
-  <p class="hero-sub">サウナ、温泉、ドッグラン、BBQ。<br>伊豆・熱海に佇む6つの邸宅から、あなたの一棟を。</p>
+  <h1>伊豆・熱海の一棟貸し6棟／<wbr>最大13名／<wbr>1人4,600円から</h1>
+  <p class="hero-sub">サウナ・温泉・ドッグラン</p>
+  <p class="hero-note">海と森と、愛犬と。</p>
  </div>
- <div class="scrollcue" aria-hidden="true"><span>SCROLL</span><i></i></div>
 </section>
 
 <section class="sect" id="villas">
  <div class="wrap">
-  <div class="shead"><div class="en">VILLAS</div><div class="jp">6つの一棟貸しから選ぶ</div></div>
-  <div class="cards" id="cards"></div>
+  <h2 class="shead">6棟から選ぶ　<wbr>1人4,600円から</h2>
  </div>
+ <div class="cards" id="cards"></div>
 </section>
-
 
 <section class="sect" id="map" style="padding-top:12px">
  <div class="wrap">
-  <div class="shead"><div class="en">MAP</div><div class="jp">伊豆・熱海に点在する6つの邸宅</div></div>
+  <h2 class="shead">伊豆・熱海に点在する6つの邸宅</h2>
   <div id="leafmap"></div>
   <div class="maplegend" id="maplegend"></div>
  </div>
@@ -240,7 +198,7 @@ footer .brand2{font-family:var(--en);letter-spacing:.3em;margin-right:-.3em;colo
 
 <section class="sect" id="compare" style="padding-top:20px">
  <div class="wrap">
-  <div class="shead"><div class="en">COMPARE</div><div class="jp">宿の選び方 ─ 設備でくらべる</div></div>
+  <h2 class="shead">設備でくらべる</h2>
   <div class="cmpchips" id="cmpChips"></div>
   <div class="cmpwrap"><table class="cmp" id="cmpTable"></table></div>
   <p class="cmp-note">※ ペット同伴の条件・頭数、設備の利用条件は各予約ページでご確認ください。</p>
@@ -249,7 +207,7 @@ footer .brand2{font-family:var(--en);letter-spacing:.3em;margin-right:-.3em;colo
 
 <section class="sect about" id="living">
  <div class="wrap">
-  <div class="shead"><div class="en" style="color:#fff">THIS IS AMAO VILLA</div></div>
+  <h2 class="shead">伊豆・熱海の一棟貸し</h2>
   <p class="about-copy">AMAO VILLAは、伊豆・熱海エリアに展開する一棟貸しヴィラブランドです。<br>
   すべての宿が完全貸切。サウナや温泉、ドッグラン、BBQガーデン。<br>
   海と森に囲まれた邸宅で、家族や友人、愛犬と、誰にも邪魔されない時間を。</p>
@@ -258,27 +216,23 @@ footer .brand2{font-family:var(--en);letter-spacing:.3em;margin-right:-.3em;colo
 </section>
 
 <section class="sect" id="day" style="padding-bottom:64px">
- <div class="shead"><div class="en">A DAY AT AMAO</div><div class="jp">どの宿でも、こんな一日を。<span class="daynext">→ スワイプ</span></div></div>
+ <h2 class="shead">どの宿でも、こんな一日を。<span class="daynext">横に送る</span></h2>
  <div class="daystrip" id="daystrip"></div>
 </section>
 
 <section class="sect" id="how" style="padding-top:24px">
  <div class="wrap">
-  <div class="shead"><div class="en">HOW TO BOOK</div><div class="jp">ご予約は4ステップ</div></div>
-  <div class="steps" id="steps"></div>
+  <h2 class="shead">予約は公式サイトで完結。<wbr>当日はキーパッドで<wbr>無人チェックイン。</h2>
  </div>
 </section>
-
-
-
 
 <footer>
  <div class="brand2">AMAO VILLA</div>
  <p>伊豆・熱海の一棟貸しヴィラ｜完全貸切</p>
- <p style="margin-top:6px;opacity:.7">© AMAO VILLA — Luxe Villas 伊豆</p>
+ <p style="margin-top:6px;opacity:.7">© AMAO VILLA</p>
 </footer>
 
-<div id="bookbar"><button class="bf" id="bfDates"><span>Dates</span><b id="bfText">日付を選ぶ</b></button><button class="go" id="bfGo">空室を探す</button></div>
+<div id="bookbar"><button class="bf" id="bfDates"><span>日付</span><b id="bfText">日付を選ぶ</b></button><button class="go" id="bfGo">空室を探す</button></div>
 <div id="cal"><div class="calcard" role="dialog" aria-label="宿泊日を選ぶ">
   <div class="calhd"><div class="t">宿泊日を選ぶ</div><button class="x" id="calX" aria-label="閉じる">×</button></div>
   <div class="calsub">チェックイン → チェックアウト</div>
@@ -291,28 +245,28 @@ footer .brand2{font-family:var(--en);letter-spacing:.3em;margin-right:-.3em;colo
 <script>
 var TRACKER='https://redirect-tracker-eta.vercel.app/api/redirect';
 var V=[
- {id:'amao-midori',slug:'midori',price:16900,en:'IZU KOGEN — NEW OPEN',name:'Villa 緑と物語 IZU ROKUSYO',area:'伊豆高原',isNew:true,cap:10,bed:'ベッド6台・布団4組',
-  tags:['サウナ','ジャグジー','大型スクリーン','暖炉','BBQ'],
+ {id:'amao-midori',slug:'midori',price:16900,name:'Villa 緑と物語 IZU ROKUSYO',area:'伊豆高原',isNew:true,cap:10,bed:'ベッド6台・布団4組',shot:0,
+  tags:['ジャグジー','サウナ','暖炉'],
   lead:'590㎡の敷地に、本棟と、サウナ・ジャグジーの別棟を備えた森の別邸です。入口の門をくぐると、貸切ホテルのような時間が始まります。ベッドはSIMMONS、家電はBALMUDAで揃えました。身も心も癒される非日常を、ご堪能ください。',
   imgs:['midori-0','midori-1','midori-2','midori-3'],alts:['夕暮れに灯るVilla 緑と物語の外観','木々に開いたキッチンとカウンター','森を望むリビングのソファ','夜の中庭とアウトドアリビング']},
- {id:'amao-izukogen',slug:'izukogen',price:7100,en:'IZU KOGEN',name:'AMAO VILLA 伊豆高原',area:'伊豆高原',cap:13,bed:'ベッド5台・布団6組',
-  tags:['ドッグラン','ペットOK','温泉','BBQ','焚き火','大型スクリーン'],
+ {id:'amao-izukogen',slug:'izukogen',price:7100,name:'AMAO VILLA 伊豆高原',area:'伊豆高原',cap:13,bed:'ベッド5台・布団6組',shot:0,
+  tags:['ドッグラン','温泉','大型スクリーン'],
   lead:'1,000㎡超の敷地にドッグランを備えた、和モダンの温泉宿です。庭は愛犬に開放、頭数制限はありません。夜は120インチスクリーンと5.1chサラウンドで、映画館のように。最大13名様まで、一棟まるごとお使いいただけます。',
   imgs:['izukogen-0','izukogen-1','izukogen-2','izukogen-3'],alts:['芝の庭で遊ぶ犬とAMAO VILLA伊豆高原','梁を生かした開放的なリビングダイニング','木のぬくもりある寝室','リビングでくつろぐ犬と家族の空間']},
- {id:'amao-atami',slug:'atami',price:6800,en:'ATAMI',name:'AMAO VILLA 熱海',area:'熱海・伊豆山',cap:10,bed:'ベッド6台・布団2組',
-  tags:['オーシャンビュー','絶景','BBQ','大型スクリーン'],
+ {id:'amao-atami',slug:'atami',price:6800,name:'AMAO VILLA 熱海',area:'熱海・伊豆山',cap:10,bed:'ベッド6台・布団2組',shot:0,
+  tags:['オーシャンビュー','BBQ','大型スクリーン'],
   lead:'海を望む空中テラスが自慢の、デザイナーズリノベーションの別荘です。約70段の階段を上った先は、誰にも邪魔されないプライベート空間。バルコニーでのBBQと夕景、条件が良ければ満天の星空もお楽しみいただけます。',
   imgs:['atami-0','atami-1','atami-2','atami-3'],alts:['相模湾を望む空中テラスの夕景','落ち着いたトーンのリビング','間接照明の寝室','竹と水盤のある静かな空間']},
- {id:'amao-jogasaki',slug:'jogasaki',price:4600,en:'JOGASAKI',name:'AMAO VILLA 城ヶ崎',area:'伊豆高原・城ヶ崎',cap:11,bed:'ベッド6台・布団4組',
-  tags:['ドッグラン','ペットOK','温泉','BBQ'],
+ {id:'amao-jogasaki',slug:'jogasaki',price:4600,name:'AMAO VILLA 城ヶ崎',area:'伊豆高原・城ヶ崎',cap:11,bed:'ベッド6台・布団4組',shot:1,
+  tags:['ドッグラン','温泉','BBQ'],
   lead:'人工芝のドッグランと温泉を備えた、愛犬ファーストの一棟貸しです。室内はどこでも愛犬と一緒、大型犬も頭数制限なくお迎えします。広いバルコニーでBBQをしながら、犬も人も思いきり伸びをしてお過ごしください。',
   imgs:['jogasaki-0','jogasaki-1','jogasaki-2','jogasaki-3'],alts:['リビングでくつろぐ犬とソファ','人工芝のドッグランを駆ける犬','明るい寝室','障子から光が差す和室']},
- {id:'amao-futo',slug:'futo',price:6800,en:'FUTO',name:'AMAO VILLA 富戸',area:'伊東市 富戸（城ヶ崎海岸駅 徒歩10分）',cap:9,bed:'ベッド7台',
-  tags:['サウナ','温泉','水風呂','暖炉'],
+ {id:'amao-futo',slug:'futo',price:6800,name:'AMAO VILLA 富戸',area:'伊東市 富戸（城ヶ崎海岸駅 徒歩10分）',cap:9,bed:'ベッド7台',shot:1,
+  tags:['サウナ','温泉','水風呂'],
   lead:'建築家・北山恒氏の設計による、ガラス張りの中庭を囲む邸宅です。最大8名が入れる天然ヒノキのサウナは、最高95度まで上がります。天然温泉と水風呂の2つの浴槽で、極上の「ととのい」をどうぞ。',
   imgs:['futo-0','futo-1','futo-2','futo-3'],alts:['吹き抜けの中庭と縁側','天然ヒノキの本格サウナ','火を囲むリビング','窓辺のベンチルーム']},
- {id:'amao-shizenkyo',slug:'shizenkyo',price:7100,en:'ATAMI SHIZENKYO',name:'AMAO VILLA 自然郷',area:'熱海・自然郷',cap:12,bed:'ベッド7台・布団4組',
-  tags:['サウナ','温泉','水風呂','オーシャンビュー','BBQ'],
+ {id:'amao-shizenkyo',slug:'shizenkyo',price:7100,name:'AMAO VILLA 自然郷',area:'熱海・自然郷',cap:12,bed:'ベッド7台・布団4組',shot:0,
+  tags:['サウナ','オーシャンビュー','BBQ'],
   lead:'1階にサウナとBBQデッキを贅沢に構えた、3階建ての別荘です。天然ヒノキのサウナはロウリュ可能で最大7名、水風呂とインフィニティチェアもご用意。吹き抜けのリビングのブランコベンチから、眼下に熱海の海を望めます。',
   imgs:['shizenkyo-0','shizenkyo-1','shizenkyo-2','shizenkyo-3'],alts:['海を望む明るいリビング','海を見下ろすブランコベンチ','浴室からの眺望','天然ヒノキのサウナルーム']}
 ];
@@ -346,33 +300,25 @@ try{
     if(chg)history.replaceState(null,'',url0.pathname+url0.search+url0.hash);
   }
 }catch(e){}
-function tagCls(t){
- if(t.indexOf('サウナ')>-1)return 't-sauna';
- if(t.indexOf('温泉')>-1)return 't-onsen';
- if(t.indexOf('ジャグジー')>-1||t.indexOf('水風呂')>-1)return 't-jacuzzi';
- if(t.indexOf('オーシャン')>-1||t==='海の眺望')return 't-sea';
- if(t.indexOf('絶景')>-1)return 't-view';
- if(t.indexOf('ペット')>-1||t.indexOf('ドッグ')>-1)return 't-pet';
- if(t.indexOf('BBQ')>-1)return 't-bbq';
- if(t.indexOf('暖炉')>-1||t.indexOf('焚き火')>-1)return 't-fire';
- if(t.indexOf('スクリーン')>-1)return 't-screen';
- return ''}
 function bookUrl(id,cta){var u=TRACKER+'?p='+id+'&s='+encodeURIComponent(src())+utmQuery()+'&cta='+cta;try{if(ci&&co)u+='&checkin='+fmt(ci)+'&checkout='+fmt(co)+'&numnight='+Math.round((co-ci)/864e5)}catch(e){}return u}
 // ===== カード描画 =====
 function renderCards(){
  var rk=function(p){return p._av==='ok'?0:p._av==='unknown'?1:p._av==='no'?3:2};
  var list=V.slice().sort(function(a,b){return rk(a)-rk(b)});
  document.getElementById('cards').innerHTML=list.map(function(p){
-  var av=p._av; // 'ok' | 'no' | 'unknown' | undefined
-  return '<article class="card'+(av==='no'?' full':'')+'" id="'+p.id+'">'
-  +'<div class="cgal">'+p.imgs.map(function(im,i){return '<div>'+(i===0&&p.isNew?'<span class="new">NEW OPEN</span>':'')+'<img src="/assets/'+im+'.jpg" alt="'+p.alts[i]+'" loading="'+(p.isNew&&i===0?'eager':'lazy')+'"></div>'}).join('')+'</div>'
-  +'<div class="cbody"><h3>'+p.name+'</h3><div class="carea">'+p.area+'<span class="ccap">最大'+p.cap+'名</span></div>'
-  +'<div class="ctag">'+p.tags.map(function(t){return '<span class="'+tagCls(t)+'">'+t+'</span>'}).join('')+'</div>'
+  var av=p._av;
+  var si=p.shot||0;
+  var priceHtml=av==='no'?'<div class="cprice sold"><b>満室</b></div>':(p.price?'<div class="cprice"><b>¥'+p.price.toLocaleString()+'</b><span class="u">〜/人</span></div>':'<div class="cprice"><span class="u">料金は予約ページで</span></div>');
+  return '<article class="stay'+(av==='no'?' full':'')+'" id="'+p.id+'">'
+  +'<a class="sphoto" href="/'+p.slug+'/"><img src="/assets/'+p.imgs[si]+'.jpg" alt="'+p.alts[si]+'"></a>'
+  +'<div class="sbody"><div class="srow"><h3>'+p.name+'</h3>'+priceHtml+'</div>'
+  +'<p class="carea">'+p.area+'　最大'+p.cap+'名</p>'
+  +(p.isNew?'<p class="fresh">新規オープン</p>':'')
+  +'<p class="ctag">'+p.tags.join('　')+'</p>'
   +'<p class="clead">'+p.lead+'</p>'
   +(av?(av==='ok'?'<a class="avl ok" data-book data-p="'+p.id+'" data-cta="datesearch" href="'+bookUrl(p.id,'datesearch')+'" target="_blank" rel="noopener">◯ 空室あり ─ 予約へ進む →</a>':'<div class="avl '+av+'">'+(av==='no'?'✕ 満室':'空室を確認してください')+'</div>'):'')
-  +'<div class="meta2"><div class="cprice'+(av==='no'?' sold':'')+'">'+(av==='no'?'<b>満室</b>':(p.price?'<b>¥'+p.price.toLocaleString()+'</b><span class="u">〜/人</span>':'<span class="u">料金は予約ページで</span>'))+'</div>'
-  +'<a class="arrow" href="/'+p.slug+'/">詳しく見る →</a></div>'
-  +'</div></article>'
+  +'<a class="more" href="/'+p.slug+'/">詳しく見る</a>'
+  +'</div></article>';
  }).join('');
 }
 renderCards();
@@ -513,23 +459,14 @@ addEventListener('scroll',onScroll,{passive:true});onScroll();
 
 // ===== A DAY / STEPS 描画 =====
 var DAYS=[
- ['CHECK IN','到着','鍵を受け取り、一棟まるごと貸切に。まずは家中を探検。','izukogen-0','庭で遊ぶ犬と貸切ヴィラ'],
- ['AFTERNOON','サウナと外気浴','貸切サウナで汗を流し、風の音だけの外気浴で整う。','futo-1','天然ヒノキの本格サウナ'],
- ['SUNSET','BBQと夕景','ガーデンで火を起こし、海と空が染まるのを眺めて乾杯。','atami-0','相模湾と初島の夕景'],
- ['NIGHT','夜は長く、自由に','温泉に浸かり、火を囲む。門限も気遣いもなし。','midori-3','夜の中庭と焚き火'],
- ['MORNING','静かな朝','鳥の声で目覚めて、朝風呂と珈琲。チェックアウトまで、ゆっくりと。','shizenkyo-0','海を望む朝のリビング']
+ ['到着','到着','鍵を受け取り、一棟まるごと貸切に。まずは家中を探検。','izukogen-0','庭で遊ぶ犬と貸切ヴィラ'],
+ ['午後','サウナと外気浴','貸切サウナで汗を流し、風の音だけの外気浴で整う。','futo-1','天然ヒノキの本格サウナ'],
+ ['夕方','BBQと夕景','ガーデンで火を起こし、海と空が染まるのを眺めて乾杯。','atami-0','相模湾と初島の夕景'],
+ ['夜','夜は長く、自由に','温泉に浸かり、火を囲む。門限も気遣いもなし。','midori-3','夜の中庭と焚き火'],
+ ['朝','静かな朝','鳥の声で目覚めて、朝風呂と珈琲。チェックアウトまで、ゆっくりと。','shizenkyo-0','海を望む朝のリビング']
 ];
 document.getElementById('daystrip').innerHTML=DAYS.map(function(d){
- return '<div class="daycard"><div class="di"><img src="/assets/'+d[3]+'.jpg" alt="'+d[4]+'" loading="lazy"></div><div class="dt">'+d[0]+'</div><h3>'+d[1]+'</h3><p>'+d[2]+'</p></div>'
-}).join('');
-var STEPS=[
- ['STEP 1','宿を選ぶ','エリアと設備で選ぶ。迷ったら比較表へ。'],
- ['STEP 2','空室・料金を見る','予約ページで日付ごとの空きと料金を確認。'],
- ['STEP 3','そのまま予約','日付と人数を選んで決済すると、確認メールが届きます。'],
- ['STEP 4','当日チェックイン','確認メールの案内に沿ってチェックイン。']
-];
-document.getElementById('steps').innerHTML=STEPS.map(function(s){
- return '<div class="step"><div class="n">'+s[0]+'</div><h3>'+s[1]+'</h3><p>'+s[2]+'</p></div>'
+ return '<div class="daycard"><div class="di"><img src="/assets/'+d[3]+'.jpg" alt="'+d[4]+'" loading="lazy"></div><h3>'+d[1]+'</h3><p>'+d[2]+'</p></div>';
 }).join('');
 // ===== hero 2秒スライド =====
 (function(){
